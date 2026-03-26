@@ -1,0 +1,397 @@
+/* ============================================================
+   HIRO Lab CU Boulder — Reveal.js Theme (Dark Mode)
+   Author: Naren Dasan
+   Source: css/theme/source/hiro.scss
+
+   Brand colors:
+     Embodied Green : #32FFB8
+     Social Pink    : #F32B92
+     Backdrop       : #000000
+     BG Dark        : #111111
+     Card BG        : #1a1a1a
+     Text Main      : #eeeeee
+     Text Muted     : #aeaeae
+     Accent Teal    : #00a0a0
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+/* ── Viewport ── */
+.reveal-viewport {
+  background: linear-gradient(135deg, #050505 40%, #15002b 100%);
+  background-color: #000000;
+}
+.reveal .backgrounds { background: transparent; }
+
+/* ── Base ── */
+.reveal {
+  font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 36px;
+  font-weight: 300;
+  color: #eeeeee;
+}
+.reveal .slides { text-align: left; }
+.reveal .slides section {
+  box-sizing: border-box;
+  padding: 1.6em 2.2em;
+  padding-bottom: calc(2.4em + 3px + 0.6em);
+  overflow: hidden;
+}
+
+/* ── Headings ── */
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  line-height: 1.2;
+  margin: 0 0 0.5em 0;
+  text-shadow: none;
+}
+.reveal h1 { font-size: 2.0em; }
+.reveal h2 { font-size: 1.5em; }
+.reveal h3 { font-size: 1.1em; color: #eeeeee; font-weight: 500; }
+.reveal h4 { font-size: 0.9em; color: #aeaeae; font-weight: 400; }
+
+.reveal h1.gradient,
+.reveal h2.gradient {
+  background: linear-gradient(90deg, #F32B92, #32FFB8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Typography ── */
+.reveal p { margin: 0.4em 0; line-height: 1.55; font-weight: 300; }
+.reveal strong, .reveal b { font-weight: 700; color: #ffffff; }
+.reveal em, .reveal i { font-style: italic; }
+.reveal a { color: #32FFB8; text-decoration: none; font-weight: 500; transition: color 0.25s ease; }
+.reveal a:hover { color: #F32B92; }
+::selection { background: #00a0a0; color: #000000; }
+
+/* ── Lists ── */
+.reveal ul, .reveal ol { margin: 0.2em 0 0.2em 1.4em; padding: 0; }
+.reveal li { margin-bottom: 0.3em; line-height: 1.5; }
+.reveal ul ul, .reveal ul ol { margin-top: 0.2em; font-size: 0.9em; color: #aeaeae; }
+
+/* ── Code ── */
+.reveal code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  background: #1a1a1a;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 5px;
+  padding: 0.08em 0.4em;
+  font-size: 0.82em;
+  color: #32FFB8;
+}
+.reveal pre {
+  background: #1a1a1a;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 0.9em 1.1em;
+  margin: 0.5em auto;
+  overflow: auto;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  width: 100%;
+  max-height: 420px;
+}
+.reveal pre code { background: transparent; border: none; padding: 0; color: #eeeeee; font-size: 0.78em; line-height: 1.5; }
+
+/* ── Blockquotes ── */
+.reveal blockquote {
+  background: rgba(255,255,255,0.025);
+  border-left: 3px solid #32FFB8;
+  border-radius: 0 8px 8px 0;
+  padding: 0.7em 1em 0.7em 1.2em;
+  margin: 0.5em 0;
+  font-style: italic;
+  color: #aeaeae;
+  box-shadow: none;
+  width: auto;
+}
+
+/* ── Tables ── */
+.reveal table { width: 100%; border-collapse: collapse; margin: 0.5em 0; font-size: 0.85em; }
+.reveal table th { background: rgba(50,255,184,0.08); color: #32FFB8; font-weight: 600; padding: 0.5em 0.8em; text-align: left; border-bottom: 1px solid rgba(50,255,184,0.25); }
+.reveal table td { padding: 0.45em 0.8em; border-bottom: 1px solid rgba(255,255,255,0.05); color: #eeeeee; }
+.reveal table tr:last-child td { border-bottom: none; }
+.reveal table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* ── Progress bar ── */
+.reveal .progress { background: rgba(255,255,255,0.08); height: 3px; color: #32FFB8; bottom: 2.4em; }
+.reveal .progress span {
+  background: linear-gradient(90deg, #F32B92, #32FFB8);
+  transition: width 0.6s cubic-bezier(0.26, 0.86, 0.44, 0.985);
+}
+
+/* ── Controls & slide number ── */
+.reveal .controls { color: #32FFB8; bottom: calc(2.4em + 3px + 0.5em); transform: scale(0.6); transform-origin: bottom right; }
+.reveal .controls button { opacity: 0.6; transition: opacity 0.2s ease, color 0.2s ease; }
+.reveal .controls button:hover { opacity: 1; color: #F32B92; }
+.reveal .slide-number { background: transparent; color: #aeaeae; font-family: 'Outfit', sans-serif; font-size: 0.35em; font-weight: 300; }
+
+
+/* ============================================================
+   TITLE SLIDE  —  matches typst title-slide()
+   Full-bleed gradient bg (embodied green → social pink),
+   white text, logos in top header row.
+
+   HTML:
+     <section class="title-slide">
+       <div class="ts-header">
+         <img class="ts-logo-lab" src="assets/hiro-white-text.svg">
+         <img class="ts-logo-uni" src="assets/cu-boulder.svg">
+       </div>
+       <div class="ts-spacer"></div>
+       <div class="ts-content">
+         <h1>Title</h1>
+         <p class="ts-subtitle">Subtitle</p>
+         <p class="ts-author">Author Name</p>
+         <p class="ts-date">March 2026</p>
+       </div>
+       <div class="ts-spacer"></div>
+     </section>
+   ============================================================ */
+.reveal .slides section.title-slide {
+  padding: 0 !important;
+  background: transparent !important;
+  display: flex !important;
+  flex-direction: column;
+  width: 100%;
+  height: 100% !important;
+  box-sizing: border-box;
+}
+
+/* Logo row — 4em tall, matches typst row (4em) with inset 0.5em */
+.reveal .slides section.title-slide .ts-header {
+  height: 4em;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5em 0.8em;
+  box-sizing: border-box;
+}
+
+/* HIRO white-text logo (left) — typst: width 40% of 4fr column */
+.reveal .slides section.title-slide .ts-logo-lab {
+  height: 2.2em;
+  width: auto;
+  object-fit: contain;
+}
+
+/* University logo (right) — fixed width so both SVGs render identically */
+.reveal .slides section.title-slide .ts-logo-uni {
+  width: 6em;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Spacers — push content to vertical center, matches typst 1fr rows */
+.reveal .slides section.title-slide .ts-spacer { flex: 1; }
+
+/* Content block */
+.reveal .slides section.title-slide .ts-content {
+  flex-shrink: 0;
+  padding: 0.5em 0.8em;
+}
+
+/* Title — white bold, typst: 1.25em × 25pt */
+.reveal .slides section.title-slide h1 {
+  font-size: 1.4em;
+  font-weight: 700;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  background: none;
+  line-height: 1.15;
+  margin: 0 0 0.25em 0;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.2);
+}
+
+/* Subtitle — white regular, typst: 1.0em */
+.reveal .slides section.title-slide .ts-subtitle {
+  font-size: 0.88em;
+  font-weight: 300;
+  color: rgba(255,255,255,0.92);
+  margin: 0 0 0.8em 0;
+  line-height: 1.4;
+}
+
+/* Author — white bold, typst: 0.75em */
+.reveal .slides section.title-slide .ts-author {
+  font-size: 0.7em;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.15em 0;
+}
+
+/* Date — semi-transparent white, typst: 0.65em, transparentize 25% */
+.reveal .slides section.title-slide .ts-date {
+  font-size: 0.6em;
+  font-weight: 300;
+  color: rgba(255,255,255,0.75);
+  margin: 0;
+}
+
+/* ============================================================
+   DARK TITLE SLIDE  —  matches typst title-slide-dark()
+   Black background, gradient text on title, muted subtitle/date.
+
+   Usage: <section class="title-slide title-slide-dark">
+   Use cu-boulder-white.svg for the university logo.
+   ============================================================ */
+.reveal .slides section.title-slide.title-slide-dark {
+  /* background handled by data-background-color on the section */
+}
+
+/* Title: social pink → embodied green → embodied green (typst gradient) */
+.reveal .slides section.title-slide.title-slide-dark h1 {
+  background: linear-gradient(90deg, #F32B92, #32FFB8 50%, #32FFB8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+.reveal .slides section.title-slide.title-slide-dark .ts-subtitle { color: #aeaeae; }
+.reveal .slides section.title-slide.title-slide-dark .ts-author   { color: #ffffff; }
+.reveal .slides section.title-slide.title-slide-dark .ts-date     { color: #aeaeae; }
+
+
+/* ============================================================
+   FOCUS / SECTION SLIDES  (.focus-slide)
+   ============================================================ */
+.reveal .slides section.focus-slide {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.reveal .slides section.focus-slide h2 {
+  font-size: 2.0em;
+  font-weight: 700;
+  background: linear-gradient(90deg, #F32B92 30%, #32FFB8 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.3em;
+}
+.reveal .slides section.focus-slide p { color: #aeaeae; font-size: 0.75em; }
+
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+/* Brand colors */
+.reveal .embodied  { color: #32FFB8; font-weight: 700; }
+.reveal .social    { color: #F32B92; font-weight: 700; }
+.reveal .accent    { color: #00a0a0; font-weight: 700; }
+.reveal .muted     { color: #aeaeae; }
+.reveal .white     { color: #ffffff; }
+
+/* Gradient text */
+.reveal .gradient-text {
+  background: linear-gradient(90deg, #F32B92, #32FFB8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Highlight backgrounds */
+.reveal .hl-embodied { background: rgba(50,255,184,0.18);  border-radius: 4px; padding: 0.08em 0.35em; }
+.reveal .hl-social   { background: rgba(243,43,146,0.18);  border-radius: 4px; padding: 0.08em 0.35em; }
+.reveal .hl-accent   { background: rgba(0,160,160,0.18);   border-radius: 4px; padding: 0.08em 0.35em; }
+
+/* Grid layouts */
+.reveal .columns      { display: grid; grid-template-columns: 1fr 1fr;     gap: 1.4em; align-items: start; }
+.reveal .columns-3    { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.0em; align-items: start; }
+.reveal .columns-60-40 { display: grid; grid-template-columns: 3fr 2fr;   gap: 1.4em; align-items: start; }
+.reveal .columns-40-60 { display: grid; grid-template-columns: 2fr 3fr;   gap: 1.4em; align-items: start; }
+.reveal .center { text-align: center; }
+
+/* Glassmorphic card */
+.reveal .card-hiro {
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 0.9em 1.1em;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+/* Gradient-border card (double-background trick from HIRO website) */
+.reveal .card-hiro-gradient {
+  background-image: linear-gradient(transparent, transparent), linear-gradient(90deg, #F32B92, #32FFB8);
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 0.9em 1.1em;
+  box-shadow: 0 0 15px rgba(50,255,184,0.12), 0 0 15px rgba(243,43,146,0.12);
+}
+
+/* Separators */
+.reveal .gradient-line,
+.reveal hr {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, #F32B92, #32FFB8, transparent);
+  border: none; margin: 0.6em 0; opacity: 0.5;
+}
+.reveal .gradient-line-full {
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, #F32B92, #32FFB8);
+  border: none; margin: 0.6em 0;
+}
+
+/* Admonitions */
+.reveal .admonition { border-radius: 12px; padding: 0.65em 0.9em; margin: 0.4em 0; font-size: 0.82em; line-height: 1.4; }
+.reveal .admonition strong { display: inline; margin-right: 0.3em; }
+.reveal .admonition-definition { background: rgba(50,255,184,0.07);  border: 1px solid rgba(50,255,184,0.28); }
+.reveal .admonition-definition strong { color: #32FFB8; }
+.reveal .admonition-note       { background: rgba(0,160,160,0.07);   border: 1px solid rgba(0,160,160,0.28); }
+.reveal .admonition-note strong { color: #00a0a0; }
+.reveal .admonition-warning    { background: rgba(243,43,146,0.07);  border: 1px solid rgba(243,43,146,0.28); }
+.reveal .admonition-warning strong { color: #F32B92; }
+.reveal .admonition-task       { background: rgba(50,130,255,0.07);  border: 1px solid rgba(50,130,255,0.28); }
+.reveal .admonition-task strong { color: #5a9fff; }
+.reveal .admonition-example    { background: rgba(0,210,210,0.07);   border: 1px solid rgba(0,210,210,0.28); }
+.reveal .admonition-example strong { color: #00d2d2; }
+
+/* Fragment animations */
+.reveal .fragment.highlight-embodied.visible { color: #32FFB8; font-weight: 700; }
+.reveal .fragment.highlight-social.visible   { color: #F32B92; font-weight: 700; }
+
+
+/* ============================================================
+   FOOTER  (injected by plugin/hiro-footer.js)
+   ============================================================ */
+.hiro-footer {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  z-index: 1;
+  pointer-events: none;
+  font-family: 'Outfit', 'Inter', sans-serif;
+}
+/* gradient line removed — progress bar now serves this role */
+.hiro-footer-content {
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: rgba(0,0,0,0.92);
+  padding: 0 1.2em;
+  height: 2.4em;
+}
+.hiro-footer-logo  { height: 1.4em; width: auto; flex-shrink: 0; object-fit: contain; }
+.hiro-footer-title { font-size: 0.52em; color: #aeaeae; font-weight: 300; position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; text-align: center; pointer-events: none; }
+.hiro-footer-cu-logo { height: 0.7em; width: auto; flex-shrink: 0; object-fit: contain; opacity: 0.85; margin-left: auto; margin-right: 1.5em; }
+.hiro-footer-slide-number { font-size: 0.52em; color: #aeaeae; font-weight: 300; flex-shrink: 0; text-align: right; margin-right: 4em; }
+.hiro-footer[data-hidden="true"] { display: none; }

@@ -1,0 +1,511 @@
+// ============================================================
+// HIRO Lab CU Boulder — Reveal.js Theme
+// Author: Naren Dasan
+//
+// Two compiled outputs:
+//   hiro.css       — dark mode  ($dark-mode: true)
+//   hiro-light.css — light mode ($dark-mode: false)
+//
+// Title slides are identical in both modes:
+//   .title-slide         → gradient bg (typst: title-slide())
+//   .title-slide-dark    → black bg    (typst: title-slide-dark())
+// ============================================================
+
+// ── Toggle ────────────────────────────────────────────────────
+$dark-mode: true !default;  // false → light mode
+
+// ── Brand palette (always the same) ───────────────────────────
+$hiroEmbodied: #32FFB8;
+$hiroSocial:   #F32B92;
+$hiroAccent:   #00a0a0;
+
+// ── Dark mode values ───────────────────────────────────────────
+$dark-viewport-bg:  linear-gradient(135deg, #050505 40%, #15002b 100%);
+$dark-viewport-col: #000000;
+$dark-text:         #eeeeee;
+$dark-text-muted:   #aeaeae;
+$dark-heading:      #ffffff;
+$dark-link:         $hiroEmbodied;
+$dark-link-hover:   $hiroSocial;
+$dark-code-bg:      #1a1a1a;
+$dark-code-color:   $hiroEmbodied;
+$dark-card-bg:      #1a1a1a;
+$dark-bq-bg:        rgba(255,255,255,0.025);
+$dark-footer-bg:    rgba(0,0,0,0.92);
+$dark-footer-text:  #aeaeae;
+
+// ── Light mode values ──────────────────────────────────────────
+// Embodied/social darkened for contrast on white
+$light-embodied-dark: #00a878;  // ~embodied.darken(15%)
+$light-social-dark:   #c4176e;  // ~social.darken(15%)
+
+$light-viewport-bg:  #ffffff;
+$light-slide-bg:     #ffffff;
+$light-text:         #111111;
+$light-text-muted:   #565a5c;
+$light-heading:      #111111;
+$light-link:         $hiroAccent;
+$light-link-hover:   $light-social-dark;
+$light-code-bg:      #f5f5f5;
+$light-code-color:   #007a63;
+$light-card-bg:      rgba(0,0,0,0.02);
+$light-bq-bg:        #f5f5f5;
+$light-footer-bg:    rgba(255,255,255,0.96);
+$light-footer-text:  #565a5c;
+
+// ── Computed values ────────────────────────────────────────────
+$viewport-bg:   if($dark-mode, $dark-viewport-bg,  $light-viewport-bg);
+$viewport-col:  if($dark-mode, $dark-viewport-col, $light-viewport-bg);
+$text:          if($dark-mode, $dark-text,          $light-text);
+$text-muted:    if($dark-mode, $dark-text-muted,    $light-text-muted);
+$heading:       if($dark-mode, $dark-heading,        $light-heading);
+$link:          if($dark-mode, $dark-link,           $light-link);
+$link-hover:    if($dark-mode, $dark-link-hover,     $light-link-hover);
+$code-bg:       if($dark-mode, $dark-code-bg,        $light-code-bg);
+$code-color:    if($dark-mode, $dark-code-color,     $light-code-color);
+$card-bg:       if($dark-mode, $dark-card-bg,        $light-card-bg);
+$bq-bg:         if($dark-mode, $dark-bq-bg,          $light-bq-bg);
+$footer-bg:     if($dark-mode, $dark-footer-bg,      $light-footer-bg);
+$footer-text:   if($dark-mode, $dark-footer-text,    $light-footer-text);
+
+// Gradient text stops (darkened in light mode for contrast)
+$gradient-from: if($dark-mode, $hiroEmbodied, $light-embodied-dark);
+$gradient-to:   if($dark-mode, $hiroSocial,   $light-social-dark);
+
+$mainFont: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+$monoFont: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+// ── Footer dimensions (same in both modes) ─────────────────────
+$footer-height:        2.4em;
+$footer-gradient-line: 3px;
+$footer-pad-bottom:    calc(#{$footer-height} + #{$footer-gradient-line} + 0.6em);
+
+// ============================================================
+// GOOGLE FONTS
+// ============================================================
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+// ============================================================
+// VIEWPORT
+// ============================================================
+.reveal-viewport {
+  background: $viewport-bg;
+  background-color: $viewport-col;
+}
+
+.reveal .backgrounds { background: transparent; }
+
+// ============================================================
+// BASE
+// ============================================================
+.reveal {
+  font-family: $mainFont;
+  font-size: 36px;
+  font-weight: 300;
+  color: $text;
+}
+
+.reveal .slides { text-align: left; }
+
+.reveal .slides section {
+  box-sizing: border-box;
+  padding: 1.6em 2.2em;
+  padding-bottom: $footer-pad-bottom;
+  overflow: hidden;
+
+  @if not $dark-mode {
+    background: $light-slide-bg;
+  }
+}
+
+// ============================================================
+// HEADINGS
+// ============================================================
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  font-family: $mainFont;
+  font-weight: 600;
+  color: $heading;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  line-height: 1.2;
+  margin: 0 0 0.5em 0;
+  text-shadow: none;
+}
+
+.reveal h1 { font-size: 2.0em; }
+.reveal h2 { font-size: 1.5em; }
+.reveal h3 { font-size: 1.1em; color: $text; font-weight: 500; }
+.reveal h4 { font-size: 0.9em; color: $text-muted; font-weight: 400; }
+
+.reveal h1.gradient,
+.reveal h2.gradient {
+  background: linear-gradient(90deg, $gradient-to, $gradient-from);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+// ============================================================
+// TYPOGRAPHY
+// ============================================================
+.reveal p { margin: 0.4em 0; line-height: 1.55; font-weight: 300; }
+.reveal strong, .reveal b { font-weight: 700; color: $heading; }
+.reveal em, .reveal i { font-style: italic; }
+.reveal a { color: $link; text-decoration: none; font-weight: 500; transition: color 0.25s ease; }
+.reveal a:hover { color: $link-hover; }
+::selection { background: if($dark-mode, $hiroAccent, #b2f0e0); color: #000000; }
+
+// ============================================================
+// LISTS
+// ============================================================
+.reveal ul, .reveal ol { margin: 0.2em 0 0.2em 1.4em; padding: 0; }
+.reveal li { margin-bottom: 0.3em; line-height: 1.5; }
+.reveal ul ul, .reveal ul ol { margin-top: 0.2em; font-size: 0.9em; color: $text-muted; }
+
+// ============================================================
+// CODE
+// ============================================================
+.reveal code {
+  font-family: $monoFont;
+  background: $code-bg;
+  border: 1px solid rgba(if($dark-mode, 255, 0), if($dark-mode, 255, 0), if($dark-mode, 255, 0), 0.1);
+  border-radius: 5px;
+  padding: 0.08em 0.4em;
+  font-size: 0.82em;
+  color: $code-color;
+}
+
+.reveal pre {
+  background: $code-bg;
+  border: 1px solid rgba(if($dark-mode, 255, 0), if($dark-mode, 255, 0), if($dark-mode, 255, 0), 0.07);
+  border-radius: 12px;
+  padding: 0.9em 1.1em;
+  margin: 0.5em auto;
+  overflow: auto;
+  box-shadow: if($dark-mode, 0 8px 32px rgba(0,0,0,0.35), 0 4px 16px rgba(0,0,0,0.08));
+  width: 100%;
+  max-height: 420px;
+}
+
+.reveal pre code {
+  background: transparent; border: none; padding: 0;
+  color: $text; font-size: 0.78em; line-height: 1.5;
+}
+
+// ============================================================
+// BLOCKQUOTES
+// ============================================================
+.reveal blockquote {
+  background: $bq-bg;
+  border-left: 3px solid if($dark-mode, $hiroEmbodied, $hiroAccent);
+  border-radius: 0 8px 8px 0;
+  padding: 0.7em 1em 0.7em 1.2em;
+  margin: 0.5em 0;
+  font-style: italic;
+  color: $text-muted;
+  box-shadow: none;
+  width: auto;
+}
+
+// ============================================================
+// TABLES
+// ============================================================
+.reveal table { width: 100%; border-collapse: collapse; margin: 0.5em 0; font-size: 0.85em; }
+
+.reveal table th {
+  background: rgba(if($dark-mode, 50, 0), if($dark-mode, 255, 160), if($dark-mode, 184, 160), 0.08);
+  color: if($dark-mode, $hiroEmbodied, $light-embodied-dark);
+  font-weight: 600; padding: 0.5em 0.8em; text-align: left;
+  border-bottom: 1px solid rgba(if($dark-mode, 50, 0), if($dark-mode, 255, 160), if($dark-mode, 184, 160), 0.25);
+}
+
+.reveal table td {
+  padding: 0.45em 0.8em;
+  border-bottom: 1px solid rgba(if($dark-mode, 255, 0), if($dark-mode, 255, 0), if($dark-mode, 255, 0), if($dark-mode, 0.05, 0.06));
+  color: $text;
+}
+.reveal table tr:last-child td { border-bottom: none; }
+.reveal table tr:hover td { background: rgba(if($dark-mode, 255, 0), if($dark-mode, 255, 0), if($dark-mode, 255, 0), 0.02); }
+
+// ============================================================
+// PROGRESS, CONTROLS, SLIDE NUMBER
+// ============================================================
+.reveal .progress {
+  background: rgba(if($dark-mode, 255, 0), if($dark-mode, 255, 0), if($dark-mode, 255, 0), if($dark-mode, 0.08, 0.1));
+  height: 3px;
+  bottom: $footer-height; // sit directly above footer
+}
+.reveal .progress span {
+  background: linear-gradient(90deg, $hiroSocial, $hiroEmbodied);
+  transition: width 0.6s cubic-bezier(0.26, 0.86, 0.44, 0.985);
+}
+
+.reveal .controls { color: $link; bottom: calc(#{$footer-height} + #{$footer-gradient-line} + 0.5em); transform: scale(0.6); transform-origin: bottom right; }
+.reveal .controls button { opacity: 0.6; transition: opacity 0.2s ease, color 0.2s ease; }
+.reveal .controls button:hover { opacity: 1; color: $link-hover; }
+
+.reveal .slide-number {
+  background: transparent; color: $text-muted;
+  font-family: $mainFont; font-size: 0.35em; font-weight: 300;
+}
+
+// ============================================================
+// TITLE SLIDE  —  typst: title-slide()
+//
+// Gradient bg (embodied → social), white text, logos top row.
+// Same in both dark and light mode — always gradient.
+//
+// HTML structure:
+//   <section class="title-slide">
+//     <div class="ts-header">
+//       <img class="ts-logo-lab" src="assets/hiro-white-text.svg">
+//       <img class="ts-logo-uni" src="assets/cu-boulder.svg">
+//     </div>
+//     <div class="ts-spacer"></div>
+//     <div class="ts-content">
+//       <h1>Title</h1>
+//       <p class="ts-subtitle">Subtitle</p>
+//       <p class="ts-author">Author Name</p>
+//       <p class="ts-date">March 2026</p>
+//     </div>
+//     <div class="ts-spacer"></div>
+//   </section>
+// ============================================================
+.reveal .slides section.title-slide {
+  padding: 0 !important;
+  // Background handled by data-background-gradient on the section element.
+  // reveal.js renders data-background-* full-viewport in the .backgrounds layer.
+  background: transparent !important;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+
+  // ── Logo row — typst row height: 4em, inset: 0.5em ──────────
+  .ts-header {
+    height: 4em;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5em 0.8em;
+    box-sizing: border-box;
+  }
+
+  // HIRO white-text logo — typst: width 40% of 4fr column
+  .ts-logo-lab { height: 2.2em; width: auto; object-fit: contain; }
+
+  // University logo — fixed width so cu-boulder.svg and cu-boulder-white.svg
+  // render at the same visual size despite their different aspect ratios
+  .ts-logo-uni { width: 6em; height: auto; object-fit: contain; }
+
+  // Spacers mimic typst's 1fr rows above/below content
+  .ts-spacer { flex: 1; }
+
+  .ts-content { flex-shrink: 0; padding: 0.5em 0.8em; }
+
+  // Title — typst: 1.25em bold, white
+  h1 {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+    background: none;
+    line-height: 1.15;
+    margin: 0 0 0.25em 0;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.2);
+  }
+
+  // Subtitle — typst: 1.0em regular, white
+  .ts-subtitle {
+    font-size: 0.88em;
+    font-weight: 300;
+    color: rgba(255,255,255,0.92);
+    margin: 0 0 0.8em 0;
+    line-height: 1.4;
+  }
+
+  // Author — typst: 0.75em bold, white
+  .ts-author { font-size: 0.7em; font-weight: 700; color: #ffffff; margin: 0 0 0.15em 0; }
+
+  // Date — typst: 0.65em, white transparentize(25%)
+  .ts-date { font-size: 0.6em; font-weight: 300; color: rgba(255,255,255,0.75); margin: 0; }
+}
+
+// ============================================================
+// DARK TITLE SLIDE  —  typst: title-slide-dark()
+//
+// Black bg, gradient text on title, muted subtitle/date.
+// Usage:  <section class="title-slide title-slide-dark">
+// Use cu-boulder-white.svg for the university logo.
+// ============================================================
+.reveal .slides section.title-slide.title-slide-dark {
+  // Background handled by data-background-color on the section element.
+
+  // typst gradient: social pink → embodied green → embodied green
+  h1 {
+    background: linear-gradient(90deg, $hiroSocial, $hiroEmbodied 50%, $hiroEmbodied);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+  }
+
+  .ts-subtitle { color: #aeaeae; }
+  .ts-author   { color: #ffffff; }
+  .ts-date     { color: #aeaeae; }
+}
+
+// ============================================================
+// FOCUS / SECTION SLIDES  (.focus-slide)
+// ============================================================
+.reveal .slides section.focus-slide {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  @if not $dark-mode { background: $light-slide-bg; }
+
+  h2 {
+    font-size: 2.0em;
+    font-weight: 700;
+    background: if($dark-mode, linear-gradient(90deg, $gradient-to 30%, $gradient-from 70%), linear-gradient(90deg, #E0106A 30%, #00C98A 70%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.3em;
+  }
+
+  p { color: $text-muted; font-size: 0.75em; }
+}
+
+// ============================================================
+// UTILITY CLASSES
+// ============================================================
+.reveal .embodied  { color: $gradient-from; font-weight: 700; }
+.reveal .social    { color: $gradient-to;   font-weight: 700; }
+.reveal .accent    { color: $hiroAccent;    font-weight: 700; }
+.reveal .muted     { color: $text-muted; }
+.reveal .white     { color: #ffffff; }
+
+.reveal .gradient-text {
+  background: linear-gradient(90deg, $gradient-to, $gradient-from);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+// Highlights — typst: embodied.lighten(60%) in light mode
+$hl-embodied-bg: if($dark-mode, rgba(50,255,184,0.18), rgba(50,255,184,0.35));
+$hl-social-bg:   if($dark-mode, rgba(243,43,146,0.18), rgba(243,43,146,0.18));
+$hl-accent-bg:   if($dark-mode, rgba(0,160,160,0.18),  rgba(0,160,160,0.15));
+
+.reveal .hl-embodied { background: $hl-embodied-bg; border-radius: 4px; padding: 0.08em 0.35em; }
+.reveal .hl-social   { background: $hl-social-bg;   border-radius: 4px; padding: 0.08em 0.35em; }
+.reveal .hl-accent   { background: $hl-accent-bg;   border-radius: 4px; padding: 0.08em 0.35em; }
+
+// Grid layouts
+.reveal .columns       { display: grid; grid-template-columns: 1fr 1fr;     gap: 1.4em; align-items: start; }
+.reveal .columns-3     { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.0em; align-items: start; }
+.reveal .columns-60-40 { display: grid; grid-template-columns: 3fr 2fr;     gap: 1.4em; align-items: start; }
+.reveal .columns-40-60 { display: grid; grid-template-columns: 2fr 3fr;     gap: 1.4em; align-items: start; }
+.reveal .center { text-align: center; }
+
+// Cards
+$card-border: if($dark-mode, rgba(255,255,255,0.08), rgba(0,0,0,0.08));
+
+.reveal .card-hiro {
+  background: $card-bg;
+  @if $dark-mode { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  border: 1px solid $card-border;
+  border-radius: 16px;
+  padding: 0.9em 1.1em;
+  box-shadow: if($dark-mode, 0 8px 32px rgba(0,0,0,0.2), 0 4px 16px rgba(0,0,0,0.06));
+}
+
+.reveal .card-hiro-gradient {
+  background-image: linear-gradient(transparent, transparent),
+                    linear-gradient(90deg, $hiroSocial, $hiroEmbodied);
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 0.9em 1.1em;
+  box-shadow: 0 0 15px rgba(50,255,184,0.12), 0 0 15px rgba(243,43,146,0.12);
+}
+
+// Separators
+.reveal .gradient-line,
+.reveal hr {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, $gradient-to, $gradient-from, transparent);
+  border: none; margin: 0.6em 0; opacity: 0.5;
+}
+.reveal .gradient-line-full {
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, $hiroSocial, $hiroEmbodied);
+  border: none; margin: 0.6em 0;
+}
+
+// Admonitions
+.reveal .admonition { border-radius: 12px; padding: 0.65em 0.9em; margin: 0.4em 0; font-size: 0.82em; line-height: 1.4; }
+.reveal .admonition strong { display: inline; margin-right: 0.3em; }
+
+$def-color:  if($dark-mode, $hiroEmbodied, #007a63);
+$note-color: $hiroAccent;
+$warn-color: if($dark-mode, $hiroSocial, $light-social-dark);
+$task-color: if($dark-mode, #5a9fff, #3a7fd5);
+$ex-color:   if($dark-mode, #00d2d2, #007a63);
+
+.reveal .admonition-definition { background: rgba(50,255,184,if($dark-mode,0.07,0.12));  border: 1px solid rgba(if($dark-mode,50,0),if($dark-mode,255,168),if($dark-mode,184,120),if($dark-mode,0.28,0.35)); }
+.reveal .admonition-definition strong { color: $def-color; }
+.reveal .admonition-note       { background: rgba(0,160,160,0.07);  border: 1px solid rgba(0,160,160,0.28); }
+.reveal .admonition-note strong { color: $note-color; }
+.reveal .admonition-warning    { background: rgba(243,43,146,0.07); border: 1px solid rgba(if($dark-mode,243,196),if($dark-mode,43,23),if($dark-mode,146,110),0.28); }
+.reveal .admonition-warning strong { color: $warn-color; }
+.reveal .admonition-task       { background: rgba(50,130,255,0.07); border: 1px solid rgba(50,130,255,0.28); }
+.reveal .admonition-task strong { color: $task-color; }
+.reveal .admonition-example    { background: rgba(0,210,210,0.07);  border: 1px solid rgba(0,210,210,0.28); }
+.reveal .admonition-example strong { color: $ex-color; }
+
+// Fragments
+.reveal .fragment.highlight-embodied.visible { color: $gradient-from; font-weight: 700; }
+.reveal .fragment.highlight-social.visible   { color: $gradient-to;   font-weight: 700; }
+
+// ============================================================
+// FOOTER  (injected by plugin/hiro-footer.js)
+// ============================================================
+.hiro-footer {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  z-index: 1;
+  pointer-events: none;
+  font-family: $mainFont;
+}
+
+// gradient line removed — progress bar now serves this role
+
+.hiro-footer-content {
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: $footer-bg;
+  @if not $dark-mode { border-top: 1px solid rgba(0,0,0,0.06); }
+  padding: 0 1.2em;
+  height: $footer-height;
+}
+
+.hiro-footer-logo          { height: 1.4em; width: auto; flex-shrink: 0; object-fit: contain; }
+.hiro-footer-title         { font-size: 0.52em; color: $footer-text; font-weight: 300; position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; text-align: center; pointer-events: none; }
+// cu-boulder-white.svg is 10.9:1, cu-boulder.svg is 6.64:1 — use different heights to match visual width
+.hiro-footer-cu-logo       { height: if($dark-mode, 0.67em, 1.1em); width: auto; flex-shrink: 0; object-fit: contain; opacity: 0.85; margin-left: auto; margin-right: 1.5em; }
+.hiro-footer-slide-number  { font-size: 0.52em; color: $footer-text; font-weight: 300; flex-shrink: 0; text-align: right; margin-right: 4em; }
+.hiro-footer[data-hidden="true"] { display: none; }

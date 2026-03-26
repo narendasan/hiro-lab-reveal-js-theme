@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>HIRO Lab — Dark Mode</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="css/theme/hiro.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ─── PRIMARY TITLE SLIDE  (typst: title-slide()) ─────────
+         Gradient bg, white text.
+         Lab logo: hiro-white-text.svg
+         Uni logo:  cu-boulder.svg  (color version on gradient bg)
+    ──────────────────────────────────────────────────────────── -->
+    <section class="title-slide" data-background-gradient="linear-gradient(135deg, #00A878 0%, #D42183 100%)">
+      <div class="ts-header">
+        <img class="ts-logo-lab" src="assets/hiro-white-text.svg" alt="HIRO Lab">
+        <img class="ts-logo-uni" src="assets/cu-boulder.svg"      alt="CU Boulder">
+      </div>
+      <div class="ts-spacer"></div>
+      <div class="ts-content">
+        <h1>HIRO Lab Presentation Template</h1>
+        <p class="ts-subtitle">Human Interaction and Robotics Group</p>
+        <p class="ts-author">Your Name</p>
+        <p class="ts-date">March 2026</p>
+      </div>
+      <div class="ts-spacer"></div>
+    </section>
+
+    <!-- ─── DARK TITLE SLIDE  (typst: title-slide-dark()) ───────
+         Black bg, gradient title text.
+         Lab logo: hiro-white-text.svg
+         Uni logo:  cu-boulder-white.svg  (white version on black bg)
+    ──────────────────────────────────────────────────────────── -->
+    <section class="title-slide title-slide-dark" data-background-color="#000000">
+      <div class="ts-header">
+        <img class="ts-logo-lab" src="assets/hiro-white-text.svg"  alt="HIRO Lab">
+        <img class="ts-logo-uni" src="assets/cu-boulder-white.svg" alt="CU Boulder">
+      </div>
+      <div class="ts-spacer"></div>
+      <div class="ts-content">
+        <h1>HIRO Lab Presentation Template</h1>
+        <p class="ts-subtitle">Human Interaction and Robotics Group</p>
+        <p class="ts-author">Your Name</p>
+        <p class="ts-date">March 2026</p>
+      </div>
+      <div class="ts-spacer"></div>
+    </section>
+
+    <!-- ─── SECTION BREAK ────────────────────────────────────── -->
+    <section class="focus-slide">
+      <h2>Introduction</h2>
+      <p>Human Interaction &amp; RObotics Group</p>
+    </section>
+
+    <!-- ─── REGULAR SLIDE ────────────────────────────────────── -->
+    <section>
+      <h2>Brand Colors &amp; Emphasis</h2>
+      <ul>
+        <li>Use <span class="embodied">embodied green</span> for definitions and key concepts</li>
+        <li>Use <span class="social">social pink</span> for warnings and important alerts</li>
+        <li>Use <span class="accent">teal accent</span> for links and secondary highlights</li>
+        <li>Muted text: <span class="muted">supplementary information and captions</span></li>
+      </ul>
+      <hr>
+      <p>
+        Inline highlights:
+        <span class="hl-embodied">embodied</span>
+        <span class="hl-social">social</span>
+        <span class="hl-accent">accent</span>
+      </p>
+    </section>
+
+    <!-- ─── TWO COLUMNS ──────────────────────────────────────── -->
+    <section>
+      <h2>Two-Column Layout</h2>
+      <div class="columns">
+        <div>
+          <h3>Embodied Intelligence</h3>
+          <p>Physical interaction with the environment through perception, actuation, and learning.</p>
+          <ul>
+            <li>Manipulation</li>
+            <li>Locomotion</li>
+            <li>Human-robot collaboration</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Social Intelligence</h3>
+          <p>Understanding and generating natural human behaviors in shared environments.</p>
+          <ul>
+            <li>Intent prediction</li>
+            <li>Legible motion planning</li>
+            <li>Multi-agent interaction</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CARDS ─────────────────────────────────────────────── -->
+    <section>
+      <h2>Cards</h2>
+      <div class="columns">
+        <div class="card-hiro">
+          <h3>Glassmorphic Card</h3>
+          <p>Frosted-glass effect with subtle border.</p>
+        </div>
+        <div class="card-hiro-gradient">
+          <h3>Gradient Border Card</h3>
+          <p>Green-to-pink gradient border with glow.</p>
+        </div>
+      </div>
+      <div class="columns-3" style="margin-top: 0.8em;">
+        <div class="card-hiro">
+          <h4>Success Rate</h4>
+          <p style="font-size:1.6em; font-weight:700;" class="embodied">94.2%</p>
+        </div>
+        <div class="card-hiro">
+          <h4>Latency</h4>
+          <p style="font-size:1.6em; font-weight:700;" class="social">12 ms</p>
+        </div>
+        <div class="card-hiro">
+          <h4>Speedup</h4>
+          <p style="font-size:1.6em; font-weight:700;" class="accent">3×</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CODE ──────────────────────────────────────────────── -->
+    <section>
+      <h2>Code</h2>
+      <p>Inline: <code>robot.move_to(goal)</code></p>
+      <pre><code class="language-python" data-trim>
+import numpy as np
+from hiro_lab import EmbodiedAgent
+
+class HIRORobot(EmbodiedAgent):
+    def act(self, observation: np.ndarray) -> np.ndarray:
+        policy_output = self.policy(observation)
+        return self.safety_filter(policy_output)
+      </code></pre>
+    </section>
+
+    <!-- ─── ADMONITIONS ───────────────────────────────────────── -->
+    <section>
+      <h2>Admonitions</h2>
+      <div class="admonition admonition-definition">
+        🧠 <strong>Definition</strong> — Embodied intelligence: learning and acting through physical interaction.
+      </div>
+      <div class="admonition admonition-note">
+        📝 <strong>Note</strong> — Results on real robot. N = 50 trials per condition.
+      </div>
+      <div class="admonition admonition-warning">
+        ⚠️ <strong>Warning</strong> — Requires direct torque control. Check hardware limits first.
+      </div>
+      <div class="admonition admonition-task">
+        ✍️ <strong>Task</strong> — Implement the safety filter before the next lab meeting.
+      </div>
+    </section>
+
+    <!-- ─── TABLE ─────────────────────────────────────────────── -->
+    <section>
+      <h2>Results</h2>
+      <blockquote>
+        "The goal of embodied AI is not to simulate intelligence, but to ground it in the physical world."
+      </blockquote>
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Success Rate</th><th>Latency</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Baseline</td><td>71.2%</td><td>48 ms</td></tr>
+          <tr><td>Ours (w/o social)</td><td>88.4%</td><td>21 ms</td></tr>
+          <tr><td><strong>Ours (full)</strong></td><td><span class="embodied">94.2%</span></td><td><span class="embodied">12 ms</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ─── MATH ──────────────────────────────────────────────── -->
+    <section>
+      <h2>Mathematics</h2>
+      <p>Inline math: the energy-momentum relation is $E = mc^2$.</p>
+      <p>Block equations:</p>
+      \[\mathbf{u}^* = \arg\min_{\mathbf{u}} \int_0^T \ell(\mathbf{x}(t), \mathbf{u}(t))\, dt\]
+      \[\dot{\mathbf{x}} = f(\mathbf{x}, \mathbf{u}), \quad \mathbf{x}(0) = \mathbf{x}_0\]
+      <p>Policy gradient update:</p>
+      \[\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta}\!\left[\sum_{t=0}^{T} \nabla_\theta \log \pi_\theta(a_t | s_t)\, \hat{A}_t\right]\]
+    </section>
+
+    <!-- ─── THANK YOU ─────────────────────────────────────────── -->
+    <section class="focus-slide">
+      <h2>Thank You</h2>
+      <p>hiro-group.github.io</p>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
+<script src="plugin/hiro-footer.js"></script>
+<script src="plugin/hiro-fit.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+
+    hash: true,
+    controls: true,
+    controlsTutorial: false,
+    progress: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'none',
+
+    hirolab: {
+      title:      'HIRO Lab Presentation Template',
+      logoSrc:    'assets/hiro-square.svg',
+      showCULogo: true,
+      cuLogoSrc:  'assets/cu-boulder-white.svg',
+    },
+
+    math: { mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js' },
+
+    plugins: [ RevealHighlight, RevealNotes, RevealMath, HiroFooterPlugin, HiroFitPlugin ],
+  });
+</script>
+</body>
+</html>
